@@ -22,7 +22,7 @@ def simulate_runs(n_runs=100, seed=1):
     life = run / n_runs  # 0 = new column, 1 = end of this data set
 
     # Pressure creeps up steadily; the bed structure (plates, asymmetry) holds
-    # longer but then fails faster, so it becomes the weakest KPI late in life.
+    # longer but then fails faster, so it becomes the most worn KPI late in life.
     data = pd.DataFrame({
         "run": run,
         "date": pd.date_range("2025-01-06", periods=n_runs, freq="D").date,

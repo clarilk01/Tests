@@ -1,7 +1,9 @@
-"""Turn the 4 KPI measurements into one 0-1 performance score.
+"""Turn the 4 KPI measurements into one 0-1 replacement score.
+
+0 = like a freshly packed gel, 1 = the gel has reached its limits and must be replaced.
 
 Step 1 - KPI score: each KPI becomes 0-1 on a straight line,
-         1 at the 'new column' value and 0 at the action limit.
+         0 at the 'new column' value and 1 at the limit.
 Step 2 - Overall score: weighted average of the 4 KPI scores.
 """
 
@@ -12,7 +14,7 @@ from .config import KPIS
 
 
 def kpi_score(kpi, value):
-    """0-1 score for one KPI value (works on single numbers and on columns)."""
+    """0-1 wear score for one KPI value (works on single numbers and on columns)."""
     cfg = KPIS[kpi]
     value = np.asarray(value, dtype=float)
     if kpi == "asymmetry":
@@ -20,7 +22,7 @@ def kpi_score(kpi, value):
         limit = np.where(value >= cfg["new"], cfg["limit"], cfg["limit_low"])
     else:
         limit = cfg["limit"]
-    score = (value - limit) / (cfg["new"] - limit)
+    score = (value - cfg["new"]) / (limit - cfg["new"])
     return np.clip(score, 0, 1)
 
 
@@ -44,7 +46,7 @@ def explain(row):
             "KPI": cfg["label"],
             "Measured": row[kpi],
             "New column": str(cfg["new"]),
-            "Action limit": f"{cfg['limit_low']} or {cfg['limit']}" if "limit_low" in cfg else str(cfg["limit"]),
+            "Limit": f"{cfg['limit_low']} or {cfg['limit']}" if "limit_low" in cfg else str(cfg["limit"]),
             "KPI score": round(s, 3),
             "Weight": f"{cfg['weight']:.0%}",
             "Points": round(cfg["weight"] * s, 3),

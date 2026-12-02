@@ -16,12 +16,12 @@ Chromatography columns gradually degrade during operation, leading to:
 ## What the tool does
 1. Takes **4 KPIs** measured after each column run: back pressure, plate
    count, peak asymmetry and product yield.
-2. Turns them into **one performance score from 0 to 1**: 1 = freshly
-   packed column, 0 = at the action limits.
-3. Gives a **status**: ✅ Good (0.7–1), ⚠️ Watch (0.4–0.7), ⛔ Action needed (0–0.4).
-4. **Recommends an action** based on the weakest KPI: fluidize the bed,
-   repack the column or clean the resin.
-5. **Forecasts** how many runs are left before action is needed.
+2. Turns them into **one replacement score from 0 to 1**: 0 = freshly
+   packed gel, 1 = worn out, replace the gel.
+3. Gives a **status**: ✅ Good (0–0.5), ⚠️ Watch (0.5–0.7), ⛔ Replace gel (0.7–1).
+4. In the Watch zone, **recommends how to recover the gel** based on the most
+   worn KPI: fluidize the bed, repack the column or clean the resin.
+5. **Forecasts** how many runs are left before the gel must be replaced.
 6. Shows it all in an **interactive dashboard**.
 
 📖 **[How it works](docs/HOW_IT_WORKS.md)** explains the score with a worked
@@ -34,7 +34,7 @@ src/gel_tool/
     config.py          KPI limits, weights and thresholds (change them here)
     data.py            example data / load your own CSV
     score.py           KPI scores and the overall 0-1 score
-    alerts.py          status, recommended action, runs-left forecast
+    alerts.py          status, recommended action, runs-until-replacement forecast
 tests/                 automatic checks of the calculations
 docs/HOW_IT_WORKS.md   explanation of the method and the modules
 ```
