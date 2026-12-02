@@ -47,8 +47,8 @@ KPIS = {
 }
 
 # Overall score -> status
-GOOD_FROM = 0.7   # score >= 0.7         -> Good
-WATCH_FROM = 0.4  # 0.4 <= score < 0.7  -> Watch
+GOOD_FROM = 0.5  # score >= 0.7         -> Good
+WATCH_FROM = 0.7  # 0.4 <= score < 0.7  -> Watch
                   # score < 0.4          -> Action needed
 
 # Forecast: how many recent runs to fit the trend line through.
