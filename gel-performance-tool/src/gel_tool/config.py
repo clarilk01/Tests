@@ -5,8 +5,8 @@ has hard-coded limits.
 """
 
 # The 4 KPIs measured after each column run.
-#   new    = value of a freshly packed, healthy column  -> KPI score 1
-#   limit  = value at which you must act                 -> KPI score 0
+#   new    = value of a freshly packed, healthy column  -> KPI score 0
+#   limit  = value at which the gel is worn out          -> KPI score 1
 #   weight = how much the KPI counts in the overall score (weights add up to 1)
 KPIS = {
     "pressure_bar": {
@@ -46,10 +46,10 @@ KPIS = {
     },
 }
 
-# Overall score -> status
-GOOD_FROM = 0.5  # score >= 0.7         -> Good
-WATCH_FROM = 0.7  # 0.4 <= score < 0.7  -> Watch
-                  # score < 0.4          -> Action needed
+# Overall score -> status   (0 = new gel, 1 = gel must be replaced)
+WATCH_FROM = 0.5    # score < 0.5          -> Good
+REPLACE_FROM = 0.7  # 0.5 <= score < 0.7   -> Watch
+                    # score >= 0.7         -> Replace gel
 
 # Forecast: how many recent runs to fit the trend line through.
 TREND_RUNS = 10
